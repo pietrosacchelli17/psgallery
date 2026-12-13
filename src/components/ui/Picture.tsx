@@ -27,7 +27,7 @@ export function Picture({ src, alt, seed, className = "", priority, quiet, ratio
   }, []);
   return (
     <div className={`img-zoom relative overflow-hidden bg-paper ${className}`} style={ratio ? { aspectRatio: ratio } : undefined}>
-      {!(ok && loaded) && <ArchPlaceholder seed={seed} label={`${alt} (placeholder image)`} />}
+      {!ok && <ArchPlaceholder seed={seed} label={`${alt} (placeholder image)`} />}
       {ok && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -40,7 +40,7 @@ export function Picture({ src, alt, seed, className = "", priority, quiet, ratio
           className={`absolute inset-0 h-full w-full object-cover ${loaded ? "opacity-100" : "opacity-0"}`}
         />
       )}
-      {!(ok && loaded) && !quiet && (
+      {!ok && !quiet && (
         <span className="absolute bottom-2 left-3 text-[10px] uppercase tracking-[0.14em] text-black/55">
           Placeholder · {src.replace("/images/", "")}
         </span>

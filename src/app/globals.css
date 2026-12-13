@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #000000;
-  --color-paper: #000000;
-  --color-line: rgba(255, 255, 255, 0.14);
-  --color-ink: #f2f2ef;
-  --color-mute: #a8a8a4;
-  --color-stone: #8a8a8a;
-  --color-stone-deep: #8a8a8a;
+  --color-cream: #ffffff;
+  --color-paper: #f2f4f0;
+  --color-line: rgba(0, 0, 0, 0.12);
+  --color-ink: #111111;
+  --color-mute: #55554f;
+  --color-stone: #b7c6ab;
+  --color-stone-deep: #5d6e55;
   --font-display: var(--font-serif), "Inter", system-ui, sans-serif;
   --font-sans: var(--font-serif), "Inter", system-ui, sans-serif;
 }
@@ -120,3 +120,15 @@ h1, h2, h3 { max-width: none !important; }
 
 /* Menu links 15px with more space, on desktop too */
 body header nav a { font-size: 15px !important; }
+
+/* The one large line on the home page */
+body h1.display-xl {
+  font-size: clamp(2.4rem, 6.4vw, 6rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 400 !important;
+  max-width: 14ch !important;
+}
+
+body h2.display-band { font-size: clamp(1.8rem, 3.2vw, 2.8rem) !important; line-height: 1.12 !important; max-width: 22ch; }
+body span.keystone-word { font-family: var(--font-sans); font-size: 1.9rem !important; font-weight: 500 !important; letter-spacing: 0.04em !important; color: #1d1d1b; }

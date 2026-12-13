@@ -24,7 +24,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur">
-      <div className="mx-auto w-full max-w-[1280px] px-[clamp(1.25rem,4vw,3rem)] pt-1.5">
+      <div className="mx-auto w-full px-[clamp(1.25rem,4vw,3rem)] pt-1.5">
         <a
           href="https://petrus-atelier-site.vercel.app"
           className="inline-flex items-center gap-2 py-2.5 text-[0.82rem] uppercase tracking-[0.14em] text-ink hover:underline hover:underline-offset-[5px]"
@@ -32,7 +32,7 @@ export function Header() {
           <span aria-hidden>←</span> Petrus Atelier
         </a>
       </div>
-      <div className="mx-auto flex h-[4.25rem] max-w-[1280px] items-center justify-between px-[clamp(1.25rem,4vw,3rem)]">
+      <div className="mx-auto flex h-[4.25rem] items-center justify-between px-[clamp(1.25rem,4vw,3rem)]">
         <span onClick={() => setOpen(false)}><Wordmark /></span>
         <nav aria-label="Primary" className="hidden items-center gap-12 md:flex">
           {NAV.map((n) => (
@@ -45,6 +45,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          <a href="https://petrus-atelier-site.vercel.app/keystone/" className="border border-stone-deep px-3 py-1 text-stone-deep transition-colors hover:bg-stone-deep hover:text-white">Keystone, in the making</a>
         </nav>
         <button
           type="button"
@@ -69,6 +70,7 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li><a href="https://petrus-atelier-site.vercel.app/keystone/" className="block py-3 text-stone-deep">Keystone, in the making</a></li>
           </ul>
         </nav>
       )}

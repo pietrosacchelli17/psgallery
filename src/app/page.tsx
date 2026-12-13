@@ -1,78 +1,66 @@
 import { ButtonLink, Container, SectionHeading } from "@/components/ui/bits";
 import { Reveal } from "@/components/ui/Reveal";
-import { FullViewer } from "@/components/gallery/FullViewer";
+import { PhotoGrid } from "@/components/gallery/PhotoGrid";
 import { SeriesTile } from "@/components/gallery/SeriesTile";
-import { SITE, getAllSeries, getFeaturedSeries, getPhotos, getSeries, photoRatio } from "@/lib/content";
+import { SITE, getFeaturedSeries, getPhotos, getSeriesTitles } from "@/lib/content";
+
+const FULL = "w-full px-[clamp(1.25rem,4vw,3rem)]";
 
 export default function Home() {
-  const slides = getPhotos().map((p) => {
-    const s = getSeries(p.series);
-    return {
-      id: p.id,
-      image: p.image,
-      alt: p.alt,
-      title: p.title,
-      meta: [s?.city, p.year].filter(Boolean).join(" · "),
-      href: `/photo/${p.id}`,
-      ratio: photoRatio(p),
-    };
-  });
   const featured = getFeaturedSeries();
   const photos = getPhotos();
 
   return (
     <>
-      <section>
-        <Container className="grid items-center gap-8 py-8 lg:min-h-[calc(100svh-6.5rem)] lg:grid-cols-12 lg:gap-8 lg:py-8">
-          <div className="lg:col-span-5">
-            <p className="eyebrow mb-6">Photography archive</p>
-            <h1 className="display max-w-[11ch] text-[clamp(2.4rem,5.2vw,4.6rem)]">Architecture through observation.</h1>
-            <p className="mt-8 max-w-[40ch] text-[1.05rem] leading-relaxed text-mute">
+      <section className={`${FULL} pb-10 pt-12 sm:pt-20`}>
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          <h1 className="display-xl lg:col-span-8">Architecture through observation.</h1>
+          <div className="lg:col-span-4">
+            <p className="max-w-[44ch] text-mute">
               An independent architectural photography and visual archive by Pietro Sacchelli: composition, geometry, light, texture and spatial relationships.
             </p>
-            <div className="mt-10"><ButtonLink href="/archive">Browse the archive</ButtonLink></div>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+              <ButtonLink href="/archive">Browse the archive</ButtonLink>
+              <ButtonLink href={SITE.instagram}>Instagram {SITE.instagramHandle}</ButtonLink>
+            </div>
           </div>
-          <div className="lg:col-span-7">
-            <FullViewer slides={slides} />
+        </div>
+      </section>
+
+      <section className={FULL} aria-label="Photographs">
+        <PhotoGrid photos={photos} titles={getSeriesTitles()} wide />
+      </section>
+
+      <section className="mt-16 bg-[#1d2b1e] py-16 text-white sm:py-20" aria-label="Keystone">
+        <Container className="grid items-center gap-10 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <p className="mb-5 inline-block rounded-full border border-[#b7c6ab] px-4 py-1.5 text-[#dfe7d8]">In the making</p>
+            <h2 className="display-band">Keystone: one system for stone and joinery jobs.</h2>
+            <p className="mt-5 max-w-[56ch] text-white/80">
+              Alongside the photographs, Pietro Sacchelli is building Keystone: quotes, projects and finance in one place, from the first enquiry to the final invoice.
+            </p>
+            <a href="https://petrus-atelier-site.vercel.app/keystone/" className="mt-8 inline-block bg-[#a85d3f] px-7 py-3.5 text-white transition-colors hover:bg-[#8d4a31]">
+              See what it is about →
+            </a>
+          </div>
+          <div className="flex flex-col items-center gap-5 bg-[#eef1ec] px-10 py-12 md:col-span-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/psgallery/images/brand/keystone-arch.png" alt="" width={480} height={513} className="h-auto w-28" />
+            <span className="keystone-word">KEYSTONE</span>
           </div>
         </Container>
       </section>
 
-      <section className="py-24 sm:py-32">
+      <section className="bg-paper py-20">
         <Container>
           <SectionHeading eyebrow="Featured series" title="Places, studied closely" href="/series" linkLabel="All series" />
-          <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 sm:[&>li:nth-child(even)]:mt-14 lg:[&>li:nth-child(even)]:mt-0 lg:[&>li:nth-child(3n+2)]:mt-20">
+          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((s, i) => (
               <li key={s.slug}>
                 <Reveal delay={(i % 3) * 90}><SeriesTile s={s} /></Reveal>
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      <section className="pb-24 sm:pb-32">
-        <Container className="grid items-end gap-12 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <p className="eyebrow mb-4">The archive</p>
-            <h2 className="display h2 max-w-[16ch]">A growing collection.</h2>
-            <div className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
-              <ButtonLink href="/archive">Browse the archive</ButtonLink>
-              <ButtonLink href={SITE.instagram}>Instagram {SITE.instagramHandle}</ButtonLink>
-            </div>
-          </div>
-          <dl className="grid grid-cols-3 gap-6 md:col-span-5">
-            {[
-              [photos.length, "Photographs"],
-              [getAllSeries().length, "Series"],
-              [new Set(getAllSeries().map((s) => s.city)).size, "Cities"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <dd className="font-display text-[3.2rem] font-light leading-none">{n}</dd>
-                <dt className="eyebrow mt-3">{l}</dt>
-              </div>
-            ))}
-          </dl>
         </Container>
       </section>
     </>

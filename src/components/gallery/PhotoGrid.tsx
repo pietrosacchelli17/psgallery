@@ -6,13 +6,13 @@ import { photoRatio } from "@/lib/content";
 import { Lightbox } from "./Lightbox";
 
 /** Masonry grid of photographs; clicking opens the keyboard-navigable lightbox. */
-export function PhotoGrid({ photos, titles }: { photos: Photo[]; titles: Record<string, string> }) {
+export function PhotoGrid({ photos, titles, wide = false }: { photos: Photo[]; titles: Record<string, string>; wide?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   // Reset if the list changes under an open lightbox.
   const idx = open !== null && open < photos.length ? open : null;
   return (
     <>
-      <ul className="columns-1 gap-x-6 sm:columns-2 lg:columns-3 [&>li]:mb-12">
+      <ul className={`columns-1 gap-x-5 sm:columns-2 lg:columns-3 [&>li]:mb-10 ${wide ? "xl:columns-4" : ""}`}>
         {photos.map((p, i) => (
           <li key={p.id} className="break-inside-avoid">
             <button

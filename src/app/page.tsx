@@ -31,19 +31,19 @@ export default function Home() {
         <PhotoGrid photos={photos} titles={getSeriesTitles()} wide />
       </section>
 
-      <section className="mt-16 bg-[#1d2b1e] py-16 text-white sm:py-20" aria-label="Keystone">
+      <section className="mt-16 border-y border-line bg-white py-16 text-ink sm:py-20" aria-label="Keystone">
         <Container className="grid items-center gap-10 md:grid-cols-12">
           <div className="md:col-span-8">
-            <p className="mb-5 inline-block rounded-full border border-[#b7c6ab] px-4 py-1.5 text-[#dfe7d8]">In the making</p>
-            <h2 className="display-band">Keystone: one system for stone and joinery jobs.</h2>
-            <p className="mt-5 max-w-[56ch] text-white/80">
+            <p className="mb-5 inline-block rounded-full border border-line px-4 py-1.5 text-ink">In the making</p>
+            <h2 className="display-band">Keystone: one system for the whole job.</h2>
+            <p className="mt-5 max-w-[56ch] text-mute">
               Alongside the photographs, Pietro Sacchelli is building Keystone: quotes, projects and finance in one place, from the first enquiry to the final invoice.
             </p>
-            <a href="https://petrus-atelier-site.vercel.app/keystone/" className="mt-8 inline-block bg-[#a85d3f] px-7 py-3.5 text-white transition-colors hover:bg-[#8d4a31]">
+            <a href="https://petrus-atelier-site.vercel.app/keystone/" className="mt-8 inline-block bg-ink px-7 py-3.5 text-white transition-colors hover:bg-[#333]">
               See what it is about →
             </a>
           </div>
-          <div className="flex flex-col items-center gap-5 bg-[#eef1ec] px-10 py-12 md:col-span-4">
+          <div className="flex flex-col items-center gap-5 px-10 py-6 md:col-span-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/psgallery/images/brand/keystone-arch.png" alt="" width={480} height={513} className="h-auto w-28" />
             <span className="keystone-word">KEYSTONE</span>
